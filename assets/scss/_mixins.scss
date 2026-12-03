@@ -1,6 +1,6 @@
 @use 'variables' as *;
 
-@mixin button-variant($bg, $color, $hover-bg, $border: none) {
+@mixin button-variant($bg, $color, $hover-bg, $hover-color: $color, $border: none) {
     background-color: $bg;
     color: $color;
     border: $border;
@@ -9,7 +9,7 @@
 
     &:hover {
         background-color: $hover-bg;
-        color: $color;
+        color: $hover-color;
     }
 }
 
