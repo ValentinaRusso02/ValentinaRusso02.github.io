@@ -62,7 +62,7 @@
     background-color: $bg-cream;
     border: 1px solid $border-color;
     border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    box-shadow: $shadow-portrait;
 
     @media (max-width: 575.98px) {
         max-width: 296px;
@@ -100,8 +100,8 @@
         letter-spacing: 0.3px;
         padding: 8px 18px;
         border-radius: 50px;
-        border: 1px solid rgba(0, 0, 0, 0.08);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        border: 1px solid $border-badge-subtle;
+        box-shadow: $shadow-badge;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -146,7 +146,7 @@
         background-color: $text-brown;
         color: $white;
         border-color: $text-brown;
-        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+        box-shadow: $shadow-pill-active;
         transform: translateY(1px);
     }
 
@@ -180,13 +180,13 @@
     background: $white;
     padding: 20px;
     border-radius: 12px;
-    border: 1px solid rgba(0, 0, 0, 0.04);
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+    border: 1px solid $border-card-subtle;
+    box-shadow: $shadow-subtle;
     transition: transform 0.3s ease, box-shadow 0.3s ease;
 
     &:hover {
         transform: translateY(-5px);
-        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+        box-shadow: $shadow-card-hover;
 
         h3 {
             color: $accent-color;
@@ -227,6 +227,32 @@
 .about-img-fit {
     max-height: 380px;
     object-fit: cover;
+}
+
+.about-cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+
+    @media (min-width: 992px) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: auto repeat(3, auto);
+        column-gap: 1.5rem;
+        row-gap: 1.5rem;
+    }
+}
+
+.about-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    @media (min-width: 992px) {
+        display: grid;
+        grid-row: 1 / -1;
+        grid-template-rows: subgrid;
+        align-items: start;
+    }
 }
 
 .cv-cta-banner {
